@@ -1,7 +1,7 @@
 from session import Session
 from utils import Response, match_password,validate_user, hash_password,login_required,is_admin
 from db import cur, commit
-from models import User, UserRole
+from models import User, UserRole, TodoType
 from serializers import UserRegister
 
 
@@ -67,10 +67,40 @@ def logout():
 
 @login_required
 @is_admin
-def add_todo():
+@commit
+def add_todo(title : str, description : str | None = None ):
+    
+    user = session.session
+    
+    insert_todo_query = '''insert into todos(title,user_id,todo_type)
+        values(%s,%s,%s);
+    '''
+    
+    cur.execute(insert_todo_query,(title,user.id,TodoType.PERSONAL.value ))
+    return Response('Todo inserted',201)
+
+
+        
+@login_required
+@is_admin
+@commit
+def update_admin_role(user_id):
+    all_users_query = '''select * from users where role = 'user' ;'''
+    cur.execute(all_users_query)
+    users = cur.fetchall()
+    for user in users:
+        print(user)
+        
+    update_user_role_query = '''update users set role = 'admin' where id = %s; '''
+    cur.execute(update_user_role_query,(user_id,))
+    return Response('User updated',202)
+    
+        
+    
+        
+ 
+def get_user_todos():
     pass
-
-
 
 
 

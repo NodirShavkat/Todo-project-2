@@ -1,4 +1,4 @@
-from service import login,register,logout,add_todo
+from service import login,register,logout,add_todo,update_admin_role
 
 
 
@@ -24,8 +24,17 @@ def logout_page():
     
 
 def add_todo_page():
-    response = add_todo()
+    title = input('Title : ')
+    description = input('Description : ')
+    response = add_todo(title,description)
     print(response)
+    
+
+def update_role_page():
+    user_id = int(input('USER ID: '))
+    response = update_admin_role(user_id)
+    print(response)
+
 
 
 def menu():
@@ -34,6 +43,7 @@ def menu():
           Register => 2
           Logout => 3
           Todo Add => 4
+          Update Role => 5
           Exit => q 
           """)
     return input("?:")
@@ -52,6 +62,9 @@ def run():
             
         elif choice == '4':
             add_todo_page()
+            
+        elif choice == '5':
+            update_role_page()
             
             
             

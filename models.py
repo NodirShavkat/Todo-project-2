@@ -1,7 +1,6 @@
+# models.py
 from enum import Enum
 from dataclasses import dataclass
-
-
 
 class TodoType(Enum):
     PERSONAL = 'personal'
@@ -10,7 +9,6 @@ class TodoType(Enum):
 class UserRole(Enum):
     ADMIN = 'admin'
     USER = 'user'
-    
     
 @dataclass
 class User:

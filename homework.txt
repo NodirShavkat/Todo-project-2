@@ -1,0 +1,4 @@
+1) Role ni main.py ga qo'yib yuboramiz menu sifatida.
+2) service.py -> get_user_todos() ni logikasi: user_id ni tanla deydi, 
+user_id ni tanlasak, o'sha userning hamma todolari chiqib kelishi kerak.
+3) ToDo ning CRUD ini qilib kelish  

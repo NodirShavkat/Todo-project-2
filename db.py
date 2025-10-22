@@ -1,12 +1,10 @@
 import psycopg2
 import os
 from dotenv import load_dotenv
-from utils import hash_password
+from utils import hash_password, is_admin
 from models import UserRole
 
-
 load_dotenv() 
-
 
 db_info = {
     "database":os.getenv("DB_NAME"),
@@ -16,25 +14,17 @@ db_info = {
     "port":os.getenv("DB_PORT")
 }
 
-
 conn = psycopg2.connect(**db_info)
 cur = conn.cursor()
 
-
-
-
 def commit(func):
-    def wrapper(*args,**kwrags):
-        result = func(*args,**kwrags)
+    def wrapper(*args,**kwargs):
+        result = func(*args,**kwargs)
         conn.commit()
         return result
     return wrapper
 
-
-
-
 # DRY  => Don't repeat yourself
-
 
 def create_user_table():
     user_query = """create table users(
@@ -60,25 +50,18 @@ def create_todo_table():
     """
     cur.execute(todo_query)
     
-    
-
 @commit
 def init():
     create_user_table()
     create_todo_table()
     
-    
 # init()
 
-
+@is_admin
 @commit
 def insert_admin():
     insert_admin_query = '''insert into users(username,password,role)
     values(%s,%s,%s);
     '''
-    data = ('admin',hash_password('admin123'),UserRole.ADMIN.value)
+    data = ('admin', hash_password('admin123'), UserRole.ADMIN.value)
     cur.execute(insert_admin_query,data)
-
-
-
-
